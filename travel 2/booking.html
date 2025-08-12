@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Now - Venture Vistas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-paper-plane"></i> Venture Vistas</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="destinations.html">Destinations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <a href="booking.html" class="btn btn-primary active">Book Now</a>
+            </div>
+        </div>
+    </nav>
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5"><h1 class="display-4">Book Your Trip</h1><p class="lead">Fill out the form to start planning your next adventure.</p></div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <form id="bookingForm" class="p-4 border rounded-3 bg-light">
+                        <fieldset><legend class="h5 mb-3">Personal Information</legend><div class="row"><div class="col-md-6 mb-3"><label for="fullName" class="form-label">Full Name</label><input type="text" class="form-control" id="fullName" required></div><div class="col-md-6 mb-3"><label for="email" class="form-label">Email Address</label><input type="email" class="form-control" id="email" required></div></div></fieldset>
+                        <hr class="my-4">
+                        <fieldset><legend class="h5 mb-3">Trip Details</legend><div class="mb-3"><label for="destination" class="form-label">Destination State</label><select id="destination" class="form-select" required></select></div><div class="row"><div class="col-md-6 mb-3"><label for="travelDate" class="form-label">Departure Date</label><input type="date" class="form-control" id="travelDate" required></div><div class="col-md-6 mb-3"><label for="travelers" class="form-label">Number of Travelers</label><input type="number" class="form-control" id="travelers" min="1" value="1" required></div></div></fieldset>
+                        <div class="d-grid mt-4"><button type="submit" class="btn btn-primary btn-lg">Request Booking</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="bg-dark text-white pt-5 pb-4">
+        <div class="container text-center"><p>© 2025 Venture Vistas. All Rights Reserved.</p></div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const states = ["Tamil Nadu", "Goa", "Rajasthan", "Uttar Pradesh", "Kerala", "Uttarakhand", "Maharashtra", "Himachal Pradesh", "Andhra Pradesh", "Karnataka"];
+        const destinationSelect = document.getElementById('destination');
+        states.sort().forEach(state => {
+            destinationSelect.appendChild(new Option(state, state));
+        });
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your booking request! We will contact you shortly.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

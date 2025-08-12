@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venture Vistas - Find Your Next Adventure</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* General Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+
+        /* --- Hero Section with Custom Slider --- */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0; /* Placed at the back */
+        }
+
+        .hero-slider .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out; /* Smooth fade transition */
+        }
+
+        .hero-slider .slide.active {
+            opacity: 1; /* Makes the active slide visible */
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1; /* Sits on top of the slider */
+        }
+
+        .hero-section .container {
+            position: relative;
+            z-index: 2; /* Sits on top of the overlay */
+        }
+
+        .search-bar {
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Card Styling */
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-zoom {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card-zoom:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Responsive Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-paper-plane"></i> Venture Vistas</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="destinations.html">Destinations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <a href="booking.html" class="btn btn-primary">Book Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Image Slider Section with RELIABLE STATIC IMAGES -->
+    <header class="hero-section">
+        <div class="hero-slider">
+            <div class="slide active" style="background-image: url('https://images.pexels.com/photos/346885/pexels-photo-346885.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div>
+            <div class="slide" style="background-image: url('https://images.pexels.com/photos/210307/pexels-photo-210307.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div>
+            <div class="slide" style="background-image: url('https://images.pexels.com/photos/208701/pexels-photo-208701.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div>
+            <div class="slide" style="background-image: url('https://images.pexels.com/photos/2356045/pexels-photo-2356045.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');"></div>
+        </div>
+        
+        <div class="hero-overlay"></div>
+        
+        <div class="container h-100">
+            <div class="d-flex h-100 text-center align-items-center">
+                <div class="w-100 text-white">
+                    <h1 class="display-3">Find Your Next Adventure</h1>
+                    <p class="lead mb-4">Discover amazing places at exclusive deals</p>
+                    <div class="search-bar p-3 rounded">
+                        <div class="row g-2">
+                            <div class="col-md"><input type="text" class="form-control" placeholder="Destination (e.g., Goa)"></div>
+                            <div class="col-md"><input type="text" class="form-control" placeholder="Max Budget (₹)"></div>
+                            <div class="col-md"><select class="form-select"><option selected>Travel Style</option><option value="1">Adventure</option><option value="2">Relaxation</option><option value="3">Cultural</option></select></div>
+                            <div class="col-md-auto"><button class="btn btn-primary w-100">Search</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Popular Destinations Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-4">Popular Destinations</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4"><div class="card h-100 card-zoom"><img src="https://s7ap1.scene7.com/is/image/incredibleindia/hawa-mahal-jaipur-rajasthan-city-1-hero?qlt=82&ts=1726660605161" class="card-img-top" alt="Jaipur"><div class="card-body"><h5 class="card-title">Rajasthan</h5><p class="card-text">Explore the land of kings, forts, and vibrant culture.</p><a href="rajasthan.html" class="btn btn-primary">Explore</a></div></div></div>
+                <div class="col-md-4 mb-4"><div class="card h-100 card-zoom"><img src="https://www.flamingotravels.co.in/_next/image?url=https%3A%2F%2Fimgcdn.flamingotravels.co.in%2FImages%2FCountry%2FKerala%20State.JPG&w=1080&q=75" class="card-img-top" alt="Kerala"><div class="card-body"><h5 class="card-title">Kerala</h5><p class="card-text">Discover serene backwaters and lush green landscapes.</p><a href="kerala.html" class="btn btn-primary">Explore</a></div></div></div>
+                <div class="col-md-4 mb-4"><div class="card h-100 card-zoom"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5EU3o8TI1tZKRUvkYJmDa8WWBU8bJmX8RrQ&s" class="card-img-top" alt="Goa"><div class="card-body"><h5 class="card-title">Goa</h5><p class="card-text">Relax on pristine beaches and enjoy the vibrant nightlife.</p><a href="goa.html" class="btn btn-primary">Explore</a></div></div></div>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="bg-dark text-white pt-5 pb-4">
+        <div class="container text-center"><p>© 2025 Venture Vistas. All Rights Reserved.</p></div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom Slider JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let currentSlide = 0;
+            const slides = document.querySelectorAll('.hero-slider .slide');
+            const slideCount = slides.length;
+
+            if (slideCount > 0) {
+                setInterval(() => {
+                    slides[currentSlide].classList.remove('active');
+                    currentSlide = (currentSlide + 1) % slideCount;
+                    slides[currentSlide].classList.add('active');
+                }, 5000); // Change slide every 5 seconds
+            }
+        });
+    </script>
+</body>
+</html>

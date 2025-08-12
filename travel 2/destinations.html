@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations - Venture Vistas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-paper-plane"></i> Venture Vistas</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="destinations.html">Destinations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <a href="booking.html" class="btn btn-primary">Book Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <div class="text-center mb-5">
+            <h1 class="display-4">Explore Our Destinations</h1>
+            <p class="lead">Select a state to discover amazing places to visit.</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <select id="state-select" class="form-select"><option selected disabled>Choose a state...</option></select>
+                    <button id="search-btn" class="btn btn-primary">Search</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="places-grid" class="row mt-5 g-4">
+            <div class="col-12 text-center"><p class="text-muted">Please select a state and click search.</p></div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white pt-5 pb-4">
+        <div class="container text-center"><p>© 2025 Venture Vistas. All Rights Reserved.</p></div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const destinations = {
+            "Tamil Nadu": ["Ooty", "Kodaikanal", "Madurai", "Kanyakumari"],
+            "Goa": ["Calangute", "Palolem", "Panaji", "Dudhsagar Falls"],
+            "Rajasthan": ["Jaipur", "Udaipur", "Jodhpur", "Jaisalmer", "Pushkar", "Mount Abu", "Bikaner", "Ranthambore"],
+            "Uttar Pradesh": ["Agra", "Varanasi", "Lucknow", "Mathura", "Prayagraj", "Ayodhya"],
+            "Kerala": ["Munnar", "Alleppey", "Kovalam", "Thekkady"],
+            "Uttarakhand": ["Nainital", "Mussoorie", "Rishikesh", "Auli"],
+            "Maharashtra": ["Mumbai", "Lonavala", "Mahabaleshwar", "Aurangabad"],
+            "Himachal Pradesh": ["Shimla", "Manali", "Dharamshala", "Spiti Valley"],
+            "Andhra Pradesh": ["Tirupati", "Visakhapatnam", "Araku Valley", "Vijayawada"],
+            "Karnataka": ["Coorg", "Hampi", "Mysore", "Gokarna"]
+        };
+
+        const stateSelect = document.getElementById('state-select');
+        Object.keys(destinations).sort().forEach(state => {
+            stateSelect.appendChild(new Option(state, state));
+        });
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        document.getElementById('search-btn').addEventListener('click', () => {
+            const selectedState = stateSelect.value;
+            if (!selectedState || selectedState === "Choose a state...") return;
+
+            const placesGrid = document.getElementById('places-grid');
+            placesGrid.innerHTML = ''; 
+
+            const statePage = selectedState.toLowerCase().replace(/\s+/g, '') + '.html';
+            const places = [...destinations[selectedState]];
+            shuffleArray(places);
+            const randomFour = places.slice(0, 4);
+
+            randomFour.forEach(place => {
+                const cardHTML = `
+                    <div class="col-md-6 col-lg-3">
+                        <a href="${statePage}" class="text-decoration-none text-dark d-block h-100">
+                            <div class="card h-100 card-zoom">
+                                <img src="https://source.unsplash.com/400x300/?${place.split(' ')[0]}" class="card-img-top" alt="${place}">
+                                <div class="card-body">
+                                    <h5 class="card-title">${place}</h5>
+                                    <p class="card-text text-muted">Explore in ${selectedState}</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>`;
+                placesGrid.innerHTML += cardHTML;
+            });
+        });
+    </script>
+</body>
+</html>
